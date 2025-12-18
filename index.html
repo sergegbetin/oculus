@@ -1,0 +1,569 @@
+﻿<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Oculus Bénin - Label musical et hub culturel béninois. Découvrez nos artistes, événements et productions. L'Œil de la Culture Béninoise sur le Monde.">
+    <title>Oculus Bénin</title>
+    <link rel="icon" type="image/png" href="images/oculus_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'oculus': {
+                            'black': '#0A0A0A',
+                            'dark': '#1A1A1A',
+                            'darker': '#111111',
+                            'gold': '#D4AF37',
+                            'gold-light': '#E8C547',
+                            'red': '#C41E3A',
+                            'green': '#228B22',
+                        }
+                    },
+                    fontFamily: {
+                        'bebas': ['Bebas Neue', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-oculus-black text-white font-inter antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <a href="#hero" class="flex items-center space-x-3">
+                    <img src="images/oculus_logo.png" alt="Oculus" class="h-24 w-auto">
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#hero" class="nav-link active text-sm font-medium text-oculus-gold">Accueil</a>
+                    <a href="#artistes"
+                        class="nav-link text-sm font-medium hover:text-oculus-gold transition-colors">Artistes</a>
+                    <a href="#evenements"
+                        class="nav-link text-sm font-medium hover:text-oculus-gold transition-colors">Événements</a>
+                    <a href="#medias"
+                        class="nav-link text-sm font-medium hover:text-oculus-gold transition-colors">Médias</a>
+                    <a href="#apropos" class="nav-link text-sm font-medium hover:text-oculus-gold transition-colors">À
+                        Propos</a>
+                    <a href="#contact"
+                        class="px-6 py-2 bg-oculus-gold text-oculus-black font-semibold rounded-full hover:bg-oculus-gold-light transition-all transform hover:scale-105">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="lg:hidden p-2" aria-label="Menu">
+                    <div class="w-6 h-5 flex flex-col justify-between">
+                        <span class="hamburger-line w-full h-0.5 bg-white transition-all duration-300"></span>
+                        <span class="hamburger-line w-full h-0.5 bg-white transition-all duration-300"></span>
+                        <span class="hamburger-line w-full h-0.5 bg-white transition-all duration-300"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden hidden bg-oculus-dark/98 backdrop-blur-xl border-t border-white/5">
+            <div class="px-6 py-8 space-y-2">
+                <a href="#hero"
+                    class="block py-3 px-4 text-lg font-medium text-oculus-gold bg-oculus-gold/10 rounded-xl">Accueil</a>
+                <a href="#artistes"
+                    class="block py-3 px-4 text-lg font-medium hover:text-oculus-gold hover:bg-white/5 rounded-xl transition-colors">Artistes</a>
+                <a href="#evenements"
+                    class="block py-3 px-4 text-lg font-medium hover:text-oculus-gold hover:bg-white/5 rounded-xl transition-colors">Événements</a>
+                <a href="#medias"
+                    class="block py-3 px-4 text-lg font-medium hover:text-oculus-gold hover:bg-white/5 rounded-xl transition-colors">Médias</a>
+                <a href="#apropos"
+                    class="block py-3 px-4 text-lg font-medium hover:text-oculus-gold hover:bg-white/5 rounded-xl transition-colors">À
+                    Propos</a>
+                <a href="#contact"
+                    class="block py-4 px-6 bg-oculus-gold text-oculus-black font-semibold rounded-full text-center mt-6">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1920&q=80" alt="Concert atmosphere"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-oculus-black/80 via-oculus-black/60 to-oculus-black">
+            </div>
+        </div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-oculus-gold/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-oculus-red/15 rounded-full blur-3xl animate-pulse"
+            style="animation-delay: 1s;"></div>
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <!--<div class="mb-8 animate-fade-in">
+                <img src="images/oculus_logo.png" alt="Oculus" class="h-24 md:h-32 w-auto mx-auto drop-shadow-2xl">
+            </div> -->
+            <p
+                class="text-oculus-gold font-montserrat text-sm md:text-base tracking-[0.3em] uppercase mb-6 animate-fade-in">
+                Label Musical & Hub Culturel Béninois
+            </p>
+            <h1 class="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-wide mb-6 animate-fade-in-up">
+                L'ŒIL DE LA<br>
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-oculus-gold via-oculus-gold-light to-oculus-gold">CULTURE
+                    BÉNINOISE</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 animate-fade-in-up leading-relaxed"
+                style="animation-delay: 0.2s;">
+                Propulser les talents béninois sur la scène mondiale. De Cotonou aux plus grandes scènes
+                internationales, nous façonnons l'avenir de la musique africaine.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up"
+                style="animation-delay: 0.4s;">
+                <a href="#artistes"
+                    class="px-8 py-4 bg-oculus-gold text-oculus-black font-semibold rounded-full hover:bg-oculus-gold-light transition-all transform hover:scale-105 inline-flex items-center justify-center gap-2 shadow-lg shadow-oculus-gold/25">
+                    <span>Découvrir nos Artistes</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+                <a href="#evenements"
+                    class="px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-full hover:border-oculus-gold hover:text-oculus-gold transition-all inline-flex items-center justify-center gap-2 backdrop-blur-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Nos Événements</span>
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-3 bg-oculus-gold rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Artists -->
+    <section id="artistes" class="py-20 md:py-32 bg-oculus-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-oculus-gold font-montserrat text-sm tracking-[0.2em] uppercase">Le Roster</span>
+                    <h2 class="font-bebas text-4xl md:text-6xl mt-4">NOS ARTISTES</h2>
+                    <p class="text-gray-400 mt-4 max-w-xl">Des talents d'exception qui portent la voix du Bénin à
+                        travers le monde.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="artist-card group relative overflow-hidden rounded-2xl bg-oculus-black cursor-pointer">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img src="images/COL_4396.png" alt="Fanicko"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-oculus-black via-oculus-black/20 to-transparent">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-oculus-gold/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span
+                            class="inline-block px-3 py-1 bg-oculus-gold text-oculus-black text-xs font-bold rounded-full mb-3">ARTISTE
+                            SIGNÉ</span>
+                        <h3 class="font-bebas text-3xl">FANICKO</h3>
+                        <p class="text-gray-400 text-sm mt-2">Figure majeure de l’afro-urbain, sa carrière inspire toute
+                            une génération. Il s’impose comme l’une des voix les plus respectées de la musique
+                            africaine.</p>
+                    </div>
+                </div>
+                <div class="artist-card group relative overflow-hidden rounded-2xl bg-oculus-black cursor-pointer">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img src="images/nza1.jpg" alt="NZA"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-oculus-black via-oculus-black/20 to-transparent">
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span
+                            class="inline-block px-3 py-1 bg-oculus-gold text-oculus-black text-xs font-bold rounded-full mb-3">ARTISTE
+                            SIGNÉ</span>
+                        <h3 class="font-bebas text-3xl">NZA</h3>
+                        <p class="text-gray-400 text-sm mt-2">Jeune talent en pleine ascension, elle incarne la relève.
+                            Sa créativité et sa polyvalence musicale font d’elle une artiste appelée à marquer l’avenir.
+                        </p>
+                    </div>
+                </div>
+                <div class="artist-card group relative overflow-hidden rounded-2xl bg-oculus-black cursor-pointer">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img src="images/RENOI-06.jpg" alt="Renoi"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-oculus-black via-oculus-black/20 to-transparent">
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span
+                            class="inline-block px-3 py-1 bg-oculus-gold text-oculus-black text-xs font-bold rounded-full mb-3">ARTISTE
+                            SIGNÉ</span>
+                        <h3 class="font-bebas text-3xl">LE RENOI</h3>
+                        <p class="text-gray-400 text-sm mt-2">Rappeur à la plume incisive et au style singulier. Il
+                            représente la nouvelle vague, traduisant les réalités et aspirations de la jeunesse.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Event -->
+    <section id="evenements" class="py-20 md:py-32 bg-oculus-black relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl overflow-hidden">
+                <img src="images/oculus-star-03.jpg" alt="Origines Light Tour"
+                    class="absolute inset-0 w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-r from-oculus-black via-oculus-black/80 to-oculus-black/60">
+                </div>
+                <div class="relative p-8 md:p-12 lg:p-16 min-h-[500px] flex flex-col justify-center">
+                    <div class="max-w-2xl">
+                        <span
+                            class="inline-block px-4 py-2 bg-oculus-gold text-oculus-black font-bold rounded-full text-sm mb-6">ÉVÉNEMENT
+                            PHARE 2025</span>
+                        <span class="block text-oculus-gold font-montserrat text-sm tracking-wider mb-2">DÉCEMBRE 2025 •
+                            COTONOU</span>
+                        <div class="flex items-center gap-4">
+                            <img src="images/LOGO_ORIGINE_LIGHT_TOUR.png" alt="Oculus" class="h-16 w-auto">
+                            <h3 class="font-bebas text-5xl md:text-7xl lg:text-8xl">ORIGINES LIGHT TOUR</h3>
+                        </div>
+                        <p class="text-gray-300 max-w-xl mt-6 text-lg leading-relaxed">
+                            La plus grande célébration musicale du Bénin revient pour une édition exceptionnelle. Une
+                            nuit inoubliable réunissant les étoiles du label et des invités surprises.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 mt-10">
+                            <a href="#contact"
+                                class="px-8 py-4 bg-oculus-gold text-oculus-black font-semibold rounded-full hover:bg-oculus-gold-light transition-all transform hover:scale-105 inline-flex items-center justify-center gap-2">
+                                <span>Réserver ma Place</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media & News -->
+    <section id="medias" class="py-20 md:py-32 bg-oculus-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-oculus-gold font-montserrat text-sm tracking-[0.2em] uppercase">Dernières
+                        Actualités</span>
+                    <h2 class="font-bebas text-4xl md:text-6xl mt-4">MÉDIAS & NEWS</h2>
+                </div>
+            </div>
+            <div class="flex justify-center mb-8">
+                <button
+                    class="media-filter active bg-oculus-gold text-oculus-black px-6 py-2 rounded-full mr-4 font-semibold"
+                    data-filter="all">Tous</button>
+                <button
+                    class="media-filter bg-white/5 border border-white/10 px-6 py-2 rounded-full mr-4 hover:bg-white/10 transition-colors"
+                    data-filter="clip">Clips</button>
+                <button
+                    class="media-filter bg-white/5 border border-white/10 px-6 py-2 rounded-full hover:bg-white/10 transition-colors"
+                    data-filter="news">Actualités</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="media-item group relative rounded-2xl overflow-hidden" data-type="clip">
+                    <div class="aspect-video relative">
+                        <img src="images/quiNous.png" alt="Clip Fanicko"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-oculus-black/40 group-hover:bg-oculus-black/20 transition-colors">
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div
+                                class="w-16 h-16 bg-oculus-gold rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                                <svg class="w-6 h-6 text-oculus-black ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-oculus-black to-transparent">
+                            <span class="text-xs text-oculus-gold uppercase tracking-wider">Nouveau Clip</span>
+                            <h4 class="font-bebas text-xl mt-1">FANICKO - QUI NOUS PEUT</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="media-item group bg-oculus-black rounded-2xl overflow-hidden hover:ring-2 hover:ring-oculus-gold/30 transition-all"
+                    data-type="news">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="images/COL_4396.png" alt="Concert Bénin"
+                            class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-oculus-gold uppercase tracking-wider">21 Août 2025</span>
+                        <h4 class="font-bebas text-xl mt-2">FANICKO ANNONCE SA TOURNÉE ORIGINES LIGHT TOUR</h4>
+                        <p class="text-gray-400 text-sm mt-3">Pour ses 10 ans de carrière, l'arrtiste Fanicko annonce sa
+                            tournée à travers le pays...</p>
+                    </div>
+                </div>
+                <div class="media-item group bg-oculus-black rounded-2xl overflow-hidden hover:ring-2 hover:ring-oculus-gold/30 transition-all"
+                    data-type="news">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="images/nza1.jpg" alt="Studio Recording"
+                            class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-oculus-gold uppercase tracking-wider">04 Octobre 2025</span>
+                        <h4 class="font-bebas text-xl mt-2">NOUVEL ALBUM DE NZA "Petit coeur brisé en Thérapie"</h4>
+                        <p class="text-gray-400 text-sm mt-3">L'artiste hip-hop béninoise vient de sortir un projet
+                            ambitieux mêlant rap et sons traditionnels...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="py-20 md:py-32 bg-oculus-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-oculus-gold font-montserrat text-sm tracking-[0.2em] uppercase">Notre Histoire</span>
+                <h2 class="font-bebas text-4xl md:text-6xl mt-4">L'ŒIL DE LA CULTURE BÉNINOISE</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">De l'excellence audiovisuelle du "Collectif" à la
+                    stratégie 360° d'Oculus. Nous ne faisons pas que créer pour les artistes, nous les accompagnons dans
+                    toutes les dimensions de leur carrière.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 mb-20">
+                <div class="bg-oculus-dark rounded-3xl p-8 md:p-12 border border-white/5">
+                    <div class="w-16 h-16 bg-oculus-gold/20 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-oculus-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-bebas text-4xl text-oculus-gold">NOTRE VISION</h3>
+                    <p class="text-gray-300 text-lg mt-4 leading-relaxed">Professionnaliser l’industrie musicale
+                        béninoise et offrir aux artistes d’ici les moyens de rayonner sur la scène internationale.</p>
+                </div>
+                <div class="bg-oculus-dark rounded-3xl p-8 md:p-12 border border-white/5">
+                    <div class="w-16 h-16 bg-oculus-gold/20 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-oculus-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-bebas text-4xl text-oculus-gold">NOTRE MISSION</h3>
+                    <p class="text-gray-300 text-lg mt-4 leading-relaxed">Accompagner les artistes béninois à chaque
+                        étape de leur carrière.</p>
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden">
+                        <img src="images/CarlosCodjovi.jpeg" alt="CarlosCodjovi" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bebas text-5xl md:text-6xl">CARLOS CODJOVI</h3>
+                    <p class="text-oculus-gold text-lg mt-2">Fondateur & Producteur Exécutif du label Oculus</p>
+                    <p class="text-gray-300 text-lg mt-6 leading-relaxed">
+                        Guidé par la passion, Carlos a troqué la logistique pour l'audiovisuel. Fondateur du
+                        "Collectif", il a prouvé que le Bénin pouvait produire aux standards internationaux avant de
+                        lancer Oculus pour structurer l'industrie.
+                    </p>
+                </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+                <div
+                    class="text-center p-8 bg-oculus-dark rounded-2xl border border-white/5 hover:border-oculus-gold/30 transition-colors">
+                    <div class="w-16 h-16 bg-oculus-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-oculus-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bebas text-2xl text-oculus-gold">EXCELLENCE</h4>
+                    <p class="text-gray-400 mt-3">Nous visons les plus hauts standards de qualité.</p>
+                </div>
+                <div
+                    class="text-center p-8 bg-oculus-dark rounded-2xl border border-white/5 hover:border-oculus-gold/30 transition-colors">
+                    <div class="w-16 h-16 bg-oculus-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-oculus-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bebas text-2xl text-oculus-gold">AMBITION</h4>
+                    <p class="text-gray-400 mt-3">Nous pensons global et agissons pour positionner le Bénin.</p>
+                </div>
+                <div
+                    class="text-center p-8 bg-oculus-dark rounded-2xl border border-white/5 hover:border-oculus-gold/30 transition-colors">
+                    <div class="w-16 h-16 bg-oculus-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-oculus-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bebas text-2xl text-oculus-gold">COMMUNAUTÉ</h4>
+                    <p class="text-gray-400 mt-3">Nous cultivons l'esprit de famille entre artistes et fans.</p>
+                </div>
+                <div
+                    class="text-center p-8 bg-oculus-dark rounded-2xl border border-white/5 hover:border-oculus-gold/30 transition-colors">
+                    <div class="w-16 h-16 bg-oculus-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-oculus-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bebas text-2xl text-oculus-gold">AUTHENTICITÉ</h4>
+                    <p class="text-gray-400 mt-3">Nous célébrons nos racines et notre identité culturelle.</p>
+                </div>
+            </div>
+            <div class="text-center mb-16">
+                <h3 class="font-bebas text-4xl md:text-5xl">CHRONOLOGIE</h3>
+            </div>
+            <div class="space-y-12 max-w-4xl mx-auto">
+                <div class="flex gap-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-4 h-4 bg-oculus-gold rounded-full"></div>
+                        <div class="w-0.5 h-full bg-oculus-gold/30"></div>
+                    </div>
+                    <div>
+                        <span class="text-oculus-gold font-bebas text-2xl">2023</span>
+                        <h4 class="font-bebas text-xl mt-1">CRÉATION D'OCULUS</h4>
+                        <p class="text-gray-400 mt-2">Carlos CODJOVI fonde Oculus avec la vision de créer un écosystème
+                            complet.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-4 h-4 bg-oculus-gold rounded-full"></div>
+                        <div class="w-0.5 h-full bg-oculus-gold/30"></div>
+                    </div>
+                    <div>
+                        <span class="text-oculus-gold font-bebas text-2xl">2025</span>
+                        <h4 class="font-bebas text-xl mt-1">TOURNÉE NATIONALE ORIGINES LIGHT TOUR</h4>
+                        <p class="text-gray-400 mt-2">L'artiste Fanicko lance sa tournée Origines Light Tour à travers
+                            le Bénin en 2025.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-20 bg-oculus-black border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <p class="font-bebas text-5xl md:text-6xl text-oculus-gold">6+</p>
+                    <p class="text-gray-400 mt-2">Artistes Signés</p>
+                </div>
+                <div class="text-center">
+                    <p class="font-bebas text-5xl md:text-6xl text-oculus-gold">50+</p>
+                    <p class="text-gray-400 mt-2">Événements</p>
+                </div>
+                <div class="text-center">
+                    <p class="font-bebas text-5xl md:text-6xl text-oculus-gold">10M+</p>
+                    <p class="text-gray-400 mt-2">Vues Totales</p>
+                </div>
+                <div class="text-center">
+                    <p class="font-bebas text-5xl md:text-6xl text-oculus-gold">6</p>
+                    <p class="text-gray-400 mt-2">Années d'Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-oculus-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-oculus-gold font-montserrat text-sm tracking-[0.2em] uppercase">Parlons-en</span>
+                <h2 class="font-bebas text-5xl md:text-7xl mt-4">CONTACTEZ-NOUS</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto mt-6">Une question, un projet de collaboration, une
+                    demande de booking ? L'équipe Oculus est à votre écoute.</p>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <h3 class="font-bebas text-3xl md:text-4xl mb-8 text-center">ENVOYEZ-NOUS UN MESSAGE</h3>
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2 text-left">Nom complet
+                                *</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-5 py-4 bg-oculus-dark border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-oculus-gold transition-colors"
+                                placeholder="Votre nom">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2 text-left">Email
+                                *</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-5 py-4 bg-oculus-dark border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-oculus-gold transition-colors"
+                                placeholder="votre.email@example.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-300 mb-2 text-left">Sujet
+                            *</label>
+                        <input type="text" id="subject" name="subject" required
+                            class="w-full px-5 py-4 bg-oculus-dark border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-oculus-gold transition-colors"
+                            placeholder="Objet de votre message">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2 text-left">Message
+                            *</label>
+                        <textarea id="message" name="message" rows="6" required
+                            class="w-full px-5 py-4 bg-oculus-dark border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-oculus-gold transition-colors resize-none"
+                            placeholder="Votre message..."></textarea>
+                    </div>
+                    <div class="flex justify-center">
+                        <button type="submit"
+                            class="px-8 py-4 bg-oculus-gold text-oculus-black font-semibold rounded-full hover:bg-oculus-gold-light transition-all transform hover:scale-105 inline-flex items-center justify-center gap-2">
+                            <span>Envoyer le Message</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-oculus-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <a href="#hero" class="inline-block mb-8">
+                <img src="images/oculus_logo.png" alt="Oculus"
+                    class="h-16 mx-auto opacity-80 hover:opacity-100 transition-opacity">
+            </a>
+
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="#" class="text-gray-400 hover:text-oculus-gold transition-colors">Facebook</a>
+                <a href="#" class="text-gray-400 hover:text-oculus-gold transition-colors">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-oculus-gold transition-colors">YouTube</a>
+                <a href="#" class="text-gray-400 hover:text-oculus-gold transition-colors">TikTok</a>
+            </div>
+
+            <p class="text-gray-600 text-sm">© 2024 Oculus Bénin. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
